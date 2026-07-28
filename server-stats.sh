@@ -9,7 +9,9 @@ echo "Hostname: $(hostname)"
 
 echo
 echo "---------- CPU USAGE ----------"
-top -bn1 | awk '/Cpu\(s\)/ {print "CPU Usage: " 100 - $8 "%"}'
+top -bn2 -d 0.5 | awk '/Cpu\(s\)/ {idle=$8} END {
+    printf "CPU Usage: %.1f%%\n", 100 - idle
+}'
 
 echo
 echo "---------- MEMORY USAGE ----------"
